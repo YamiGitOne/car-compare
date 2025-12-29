@@ -1,0 +1,30 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: carcompare-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: carcompare
+      MYSQL_USER: carcompare
+      MYSQL_PASSWORD: carcompare
+      TZ: Europe/Madrid
+    ports:
+      - "3307:3306"
+    volumes:
+      - carcompare_mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: carcompare-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    ports:
+      - "8082:80"
+    depends_on:
+      - mysql
+
+volumes:
+  carcompare_mysql_data:
